@@ -13,5 +13,12 @@ resource "aws_sagemaker_model_card" "sagemaker_model_cards" {
       kms_key_id = security_config.value.kms_key_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

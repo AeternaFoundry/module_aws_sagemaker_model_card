@@ -10,6 +10,8 @@ Optional:
     - tags
     - security_config (block):
         - kms_key_id (required)
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -21,6 +23,9 @@ EOT
     security_config = optional(list(object({
       kms_key_id = string
     })))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
 }
 
